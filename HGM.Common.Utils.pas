@@ -94,7 +94,7 @@ procedure WaitTime(MS: Int64);
 implementation
 
 uses
-   System.Net.HttpClient, Winapi.RichEdit;
+   System.Net.HttpClient, Winapi.RichEdit, HGM.Common;
 
 function GetLastDir(Path: string): string;
 begin
@@ -200,6 +200,8 @@ var
 begin
   Result := TMemoryStream.Create;
   HTTP := THTTPClient.Create;
+  if THTTPClientSettings.UserAgent <> '' then
+    HTTP.UserAgent := THTTPClientSettings.UserAgent;
   try
     try
       HTTP.HandleRedirects := True;
@@ -220,6 +222,8 @@ var
   Mem: TFileStream;
 begin
   HTTP := THTTPClient.Create;
+  if THTTPClientSettings.UserAgent <> '' then
+    HTTP.UserAgent := THTTPClientSettings.UserAgent;
   try
     try
       FileClose(FileCreate(FileName));

@@ -1,4 +1,4 @@
-unit HGM.Common.Download;
+﻿unit HGM.Common.Download;
 
 interface
 
@@ -66,7 +66,7 @@ type
 implementation
 
 uses
-  System.Net.Mime, System.Net.URLClient, System.NetConsts;
+  System.Net.Mime, System.Net.URLClient, System.NetConsts, HGM.Common;
 
 { TDownThread }
 
@@ -74,6 +74,8 @@ constructor TDownload.Create(CreateSuspended: Boolean);
 begin
   inherited Create(CreateSuspended);
   FHTTP := THTTPClient.Create;
+  if THTTPClientSettings.UserAgent <> '' then
+    FHTTP.UserAgent := THTTPClientSettings.UserAgent;
   FHTTP.OnReceiveData := InternalOnReceive;
 end;
 
@@ -82,6 +84,8 @@ begin
   inherited Create(False);
   FreeOnTerminate := True;
   FHTTP := THTTPClient.Create;
+  if THTTPClientSettings.UserAgent <> '' then
+    FHTTP.UserAgent := THTTPClientSettings.UserAgent;
   FHTTP.OnReceiveData := InternalOnReceive;
   FHTTP.HandleRedirects := True;
   URL := AUrl;
@@ -99,6 +103,8 @@ begin
   if URL.IsEmpty then
     Exit;
   HTTP := THTTPClient.Create;
+  if THTTPClientSettings.UserAgent <> '' then
+    HTTP.UserAgent := THTTPClientSettings.UserAgent;
   HTTP.HandleRedirects := True;
   try
     try
@@ -120,6 +126,8 @@ begin
   if URL.IsEmpty then
     Exit;
   HTTP := THTTPClient.Create;
+  if THTTPClientSettings.UserAgent <> '' then
+    HTTP.UserAgent := THTTPClientSettings.UserAgent;
   HTTP.HandleRedirects := True;
   try
     try
@@ -153,6 +161,8 @@ begin
   if URL.IsEmpty then
     Exit;
   HTTP := THTTPClient.Create;
+  if THTTPClientSettings.UserAgent <> '' then
+    HTTP.UserAgent := THTTPClientSettings.UserAgent;
   try
     HTTP.HandleRedirects := True;
     try
@@ -177,6 +187,8 @@ begin
   if URL.IsEmpty then
     Exit;
   HTTP := THTTPClient.Create;
+  if THTTPClientSettings.UserAgent <> '' then
+    HTTP.UserAgent := THTTPClientSettings.UserAgent;
   Form := TMultipartFormData.Create;
   try
     HTTP.HandleRedirects := True;
@@ -205,6 +217,8 @@ begin
   if URL.IsEmpty then
     Exit;
   HTTP := THTTPClient.Create;
+  if THTTPClientSettings.UserAgent <> '' then
+    HTTP.UserAgent := THTTPClientSettings.UserAgent;
   Form := TMultipartFormData.Create;
   try
     HTTP.HandleRedirects := True;
@@ -260,6 +274,8 @@ begin
   if URL.IsEmpty then
     Exit;
   HTTP := THTTPClient.Create;
+  if THTTPClientSettings.UserAgent <> '' then
+    HTTP.UserAgent := THTTPClientSettings.UserAgent;
   Body := TStringStream.Create;
   try
     HTTP.HandleRedirects := True;
@@ -288,6 +304,8 @@ begin
   if URL.IsEmpty then
     Exit;
   HTTP := THTTPClient.Create;
+  if THTTPClientSettings.UserAgent <> '' then
+    HTTP.UserAgent := THTTPClientSettings.UserAgent;
   Body := TFileStream.Create(FileName, fmShareDenyWrite);
   try
     HTTP.HandleRedirects := True;
@@ -327,6 +345,8 @@ begin
   if URL.IsEmpty then
     Exit;
   HTTP := THTTPClient.Create;
+  if THTTPClientSettings.UserAgent <> '' then
+    HTTP.UserAgent := THTTPClientSettings.UserAgent;
   HTTP.HandleRedirects := True;
   try
     try
@@ -349,6 +369,8 @@ begin
   if URL.IsEmpty then
     Exit;
   HTTP := THTTPClient.Create;
+  if THTTPClientSettings.UserAgent <> '' then
+    HTTP.UserAgent := THTTPClientSettings.UserAgent;
   HTTP.HandleRedirects := True;
   try
     FS := TFileStream.Create(FileName, fmCreate or fmShareDenyNone);
@@ -368,6 +390,8 @@ begin
   inherited Create(False);
   FreeOnTerminate := True;
   FHTTP := THTTPClient.Create;
+  if THTTPClientSettings.UserAgent <> '' then
+    FHTTP.UserAgent := THTTPClientSettings.UserAgent;
   FHTTP.OnReceiveData := InternalOnReceive;
   FHTTP.HandleRedirects := True;
   URL := AUrl;

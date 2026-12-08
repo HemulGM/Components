@@ -1,4 +1,4 @@
-unit HGM.FMX.Image;
+п»їunit HGM.FMX.Image;
 
 interface
 
@@ -65,7 +65,7 @@ type
 implementation
 
 uses
-  FMX.Surfaces, FMX.Types, FMX.Consts, System.Hash, System.IOUtils;
+  FMX.Surfaces, FMX.Types, FMX.Consts, System.Hash, System.IOUtils, HGM.Common;
 
 { TBitmapHelper }
 
@@ -172,6 +172,8 @@ begin
   if not Assigned(FClient) then
   begin
     FClient := THTTPClient.Create;
+    if THTTPClientSettings.UserAgent <> '' then
+      FClient.UserAgent := THTTPClientSettings.UserAgent;
     FClient.HandleRedirects := True;
   end;
   Result := FClient;
@@ -191,7 +193,7 @@ begin
         try
           TFile.Delete(FileName);
         except
-          // не смог удалить файл
+          // РЅРµ СЃРјРѕРі СѓРґР°Р»РёС‚СЊ С„Р°Р№Р»
         end;
         Exit;
       end;

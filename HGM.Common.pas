@@ -1,10 +1,16 @@
-unit HGM.Common;
+﻿unit HGM.Common;
 
 interface
  //uses Windows, Messages, SysUtils, Classes, Graphics, Controls, Forms, ToolsAPI;
 
 const
   PackageName = 'HGM Components';
+
+type
+  THTTPClientSettings = class
+  public
+    class var UserAgent: string;
+  end;
 
 implementation
 

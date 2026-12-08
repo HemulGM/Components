@@ -1,4 +1,4 @@
-unit HGM.FMX.ImageLoader;
+﻿unit HGM.FMX.ImageLoader;
 
 interface
 
@@ -45,7 +45,7 @@ type
 implementation
 
 uses
-  System.IOUtils, System.Net.HttpClient;
+  System.IOUtils, System.Net.HttpClient, HGM.Common;
 
 { TPreviews }
 
@@ -194,6 +194,8 @@ begin
         Mem: TMemoryStream;
       begin
         HTTP := THTTPClient.Create;
+        if THTTPClientSettings.UserAgent <> '' then
+          HTTP.UserAgent := THTTPClientSettings.UserAgent;
         try
           Mem := TMemoryStream.Create;
           try

@@ -1,4 +1,4 @@
-unit HGM.Mail.ServerOptions;
+п»їunit HGM.Mail.ServerOptions;
 
 interface
 
@@ -71,15 +71,15 @@ const
   cDefaultDNS = '8.8.8.8';
 
 resourcestring
-  rsWrongEmailAddress = 'Неверно задан адрес почты. Домен не определен';
-  rsEmptyXML = 'В ответе ISPDB получен пустой XML';
+  rsWrongEmailAddress = 'РќРµРІРµСЂРЅРѕ Р·Р°РґР°РЅ Р°РґСЂРµСЃ РїРѕС‡С‚С‹. Р”РѕРјРµРЅ РЅРµ РѕРїСЂРµРґРµР»РµРЅ';
+  rsEmptyXML = 'Р’ РѕС‚РІРµС‚Рµ ISPDB РїРѕР»СѓС‡РµРЅ РїСѓСЃС‚РѕР№ XML';
 
 function GetMailServers(const DNSHost, Domain: AnsiString; const Servers: TStrings): Boolean;
 
 implementation
 
 uses
-  StrUtils, IdDNSResolver, IdHTTP, Xml.XMLDoc, Xml.XMLIntf;
+  StrUtils, IdDNSResolver, IdHTTP, Xml.XMLDoc, Xml.XMLIntf, HGM.Common;
 
 function GetMailServers(const DNSHost, Domain: AnsiString; const Servers: TStrings): Boolean;
 var
@@ -150,7 +150,7 @@ end;
 function TServerOptions.Load(Settings: TSettings; RelativePath: string): Boolean;
 begin
   if not Assigned(Settings) then
-    raise ESettingsNotAssign.Create('Класс параметров "TSettings" не инициализирован');
+    raise ESettingsNotAssign.Create('РљР»Р°СЃСЃ РїР°СЂР°РјРµС‚СЂРѕРІ "TSettings" РЅРµ РёРЅРёС†РёР°Р»РёР·РёСЂРѕРІР°РЅ');
   try
     FServerType := TServerType(Settings.GetInt(RelativePath, 'ServerType', Ord(TServerType.stSMTP)));
     FSocketType := TSocketType(Settings.GetInt(RelativePath, 'SocketType', Ord(TSocketType.sPlain)));
@@ -160,14 +160,14 @@ begin
     FAuthentication := TPassType(Settings.GetInt(RelativePath, 'Authentication', Ord(TPassType.ptClearText)));
     Result := True;
   except
-    raise EServerOptionException.Create('Ошибка при загрузке параметров');
+    raise EServerOptionException.Create('РћС€РёР±РєР° РїСЂРё Р·Р°РіСЂСѓР·РєРµ РїР°СЂР°РјРµС‚СЂРѕРІ');
   end;
 end;
 
 function TServerOptions.Save(Settings: TSettings; RelativePath: string): Boolean;
 begin
   if not Assigned(Settings) then
-    raise ESettingsNotAssign.Create('Класс параметров "TSettings" не инициализирован');
+    raise ESettingsNotAssign.Create('РљР»Р°СЃСЃ РїР°СЂР°РјРµС‚СЂРѕРІ "TSettings" РЅРµ РёРЅРёС†РёР°Р»РёР·РёСЂРѕРІР°РЅ');
   try
     Settings.SetInt(RelativePath, 'ServerType', Ord(FServerType));
     Settings.SetInt(RelativePath, 'SocketType', Ord(FSocketType));
@@ -177,7 +177,7 @@ begin
     Settings.SetInt(RelativePath, 'Authentication', Ord(FAuthentication));
     Result := True;
   except
-    raise EServerOptionException.Create('Ошибка при сохранении параметров');
+    raise EServerOptionException.Create('РћС€РёР±РєР° РїСЂРё СЃРѕС…СЂР°РЅРµРЅРёРё РїР°СЂР°РјРµС‚СЂРѕРІ');
   end;
 end;
 
@@ -276,6 +276,8 @@ var
   IdSSLIOHandlerSocketOpenSSL: TIdSSLIOHandlerSocketOpenSSL;
 begin
   HTTP := TIdHTTP.Create;
+  if THTTPClientSettings.UserAgent <> '' then
+    HTTP.Request.UserAgent := THTTPClientSettings.UserAgent;
   IdSSLIOHandlerSocketOpenSSL := TIdSSLIOHandlerSocketOpenSSL.Create(nil);
   HTTP.IOHandler := IdSSLIOHandlerSocketOpenSSL;
   try
@@ -339,14 +341,14 @@ begin
       begin
         SOption := TServerOptions.Create;
         ServerStr := Node.Attributes['type'];
-      // определяем тип сервера
+      // РѕРїСЂРµРґРµР»СЏРµРј С‚РёРї СЃРµСЂРІРµСЂР°
         if SameText(ServerStr, 'imap') then
           SOption.ServerType := TServerType.stIMAP
         else if SameText(ServerStr, 'pop3') then
           SOption.ServerType := TServerType.stPOP
         else
           SOption.ServerType := TServerType.stSMTP;
-      // читаем настройки сервера
+      // С‡РёС‚Р°РµРј РЅР°СЃС‚СЂРѕР№РєРё СЃРµСЂРІРµСЂР°
         ServerNode := Node.ChildNodes.First;
         while Assigned(ServerNode) do
         begin
